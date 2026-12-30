@@ -25,6 +25,7 @@ function layout(title: string, active: string, body: string) {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${title}</title>
+    <link rel="canonical" href="https://access.kineticgain.com${active === "/" ? "/" : `${active}/`}" />
     <style>
       :root{
         --bg:#070a0f; --panel:#0b1220; --panel2:#0a1426;
@@ -167,6 +168,8 @@ function layout(title: string, active: string, body: string) {
         font-family:var(--mono); font-size:11px; color:var(--muted2); letter-spacing:.08em;
       }
       a{color:inherit}
+      @media (max-width:900px){.ttbl{display:block; overflow-x:auto}}
+      .herorow>*{min-width:0} code{overflow-wrap:anywhere}
       code{font-family:var(--mono); font-size:12px; color:var(--bert2); background:rgba(25,199,255,.08); padding:1px 6px; border-radius:5px; border:1px solid rgba(25,199,255,.18);}
     </style>
   </head>
@@ -183,8 +186,7 @@ function layout(title: string, active: string, body: string) {
       <div class="herorow">
         <section class="hero">
           <div class="chiprow">
-            <span class="meta-chip">Wave 15 · Identity and Endpoint Expansion</span>
-            <span class="meta-chip">Microsoft / Entra / Conditional Access proof</span>
+            <span class="meta-chip">Microsoft Entra Conditional Access</span>
             <span class="meta-chip">Synthetic policy snapshots + exception exports</span>
           </div>
           <h1>Conditional Access policy drift, admin exclusions, and device/risk posture that stay operator-readable.</h1>
@@ -195,7 +197,7 @@ function layout(title: string, active: string, body: string) {
         </section>
         <aside class="side">
           <div class="bluf">
-            <div class="lbl">Commercial Front Door</div>
+            <div class="lbl">Scope</div>
             <p><strong>Conditional Access, identity protection, and tenant-governance operations for platform, IAM, and security teams.</strong><br />Audit-safe visibility into policy enforcement, exclusions, device trust, and app-targeting posture without exposing tenant credentials.</p>
           </div>
           <div class="corr">
@@ -203,14 +205,15 @@ function layout(title: string, active: string, body: string) {
             <p><strong>Offline posture analyzer + CLI + dashboard surface.</strong><br />This repo includes a reusable analyzer that reads Conditional Access exports and turns them into owner, control-gap, and remediation packets.</p>
           </div>
           <div class="corr">
-            <div class="lbl">Why it matters</div>
-            <p>Recruiters looking for <strong>Azure / Entra / Conditional Access / Intune / identity governance</strong> should see real admin work: policy enforcement, exclusions, device trust, and audit-safe cleanup proof.</p>
+            <div class="lbl">Next step</div>
+            <p><strong>Need a Conditional Access review?</strong><br /><a href="https://kineticgain.com/contact/">Contact Kinetic Gain</a> · <a href="https://github.com/mizcausevic-dev/conditional-access-posture-board">Source on GitHub</a></p>
           </div>
         </aside>
       </div>
       ${body}
       <div class="footer">
         <div>conditional-access-posture-board · synthetic sample data only</div>
+        <div><a href="https://kineticgain.com/">Kinetic Gain</a> · <a href="https://kineticgain.com/contact/">Contact us</a></div>
         <div>routes: / · /policy-lane · /control-gaps · /exception-posture · /verification · /docs</div>
       </div>
     </div>
@@ -242,11 +245,10 @@ export function renderOverview() {
         </div>
       </section>
       <section class="section">
-        <div class="sh"><h2>Why operators care</h2><div class="note">conditional access proof · recruiter signal</div></div>
+        <div class="sh"><h2>Why operators care</h2><div class="note">conditional access</div></div>
         <div class="stack">
           <div class="src"><div class="src-name">guardrails first</div><div class="src-tit">Repair the posture before certifying the tenant</div><p>${metrics.recommendation}</p></div>
           <div class="src"><div class="src-name">control evidence</div><div class="src-tit">Turn policy bundles into operator proof</div><p>Every lane stays tied to owner, control family, resource path, and the next concrete remediation move.</p></div>
-          <div class="src"><div class="src-name">recruiter signal</div><div class="src-tit">Show real Conditional Access depth</div><p>This is real Entra Conditional Access proof, not generic cloud copy.</p></div>
         </div>
       </section>`
   );
@@ -258,7 +260,7 @@ export function renderPolicyLane() {
     "/policy-lane",
     `<section class="section">
         <div class="sh"><h2>Policy Lane</h2><div class="note">owner · focus · next action</div></div>
-        <table class="ttbl">
+        <table class="ttbl" tabindex="0">
           <thead>
             <tr>
               <th>Policy lane</th>
@@ -294,7 +296,7 @@ export function renderControlGaps() {
     "/control-gaps",
     `<section class="section">
         <div class="sh"><h2>Control Gaps</h2><div class="note">severity · owner · resource</div></div>
-        <table class="ttbl">
+        <table class="ttbl" tabindex="0">
           <thead>
             <tr>
               <th>Risk</th>
