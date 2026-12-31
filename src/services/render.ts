@@ -332,7 +332,7 @@ export function renderControlGaps() {
     "Conditional Access Posture Board — Control Gaps",
     "/control-gaps",
     `<section class="section">
-        <div class="sh"><h2>Control Gaps</h2><div class="note">severity · owner · resource</div></div>
+        <div class="sh"><h2>Control Gaps</h2><div class="note">${controlGaps().length} findings · severity · owner · resource</div></div>
         <table class="ttbl" tabindex="0">
           <thead>
             <tr>
