@@ -9,7 +9,42 @@ import {
   verification
 } from "./conditionalAccessPostureBoardService.js";
 
+const defaultHeading =
+  "Conditional Access policy drift, admin exclusions, and device/risk posture that stay operator-readable.";
+
+const pageMeta: Record<string, { heading: string; description: string }> = {
+  "/": {
+    heading: defaultHeading,
+    description: "Conditional Access posture on synthetic sample data: gaps, admin exclusions, device trust and sign-in risk coverage in one view."
+  },
+  "/policy-lane": {
+    heading: "Conditional Access policy lanes: owner, status and next action.",
+    description: "Policy lanes with owner, status, related findings and next remediation action, built on synthetic sample data."
+  },
+  "/control-gaps": {
+    heading: "Conditional Access control gaps by severity, owner and resource.",
+    description: "Control gaps listed by severity, owner, control family and subject, built on synthetic sample data."
+  },
+  "/exception-posture": {
+    heading: "Exception packets: readiness, blockers and remediation windows.",
+    description: "Exception packets with completeness score, blocker, status and next checkpoint, built on synthetic sample data."
+  },
+  "/verification": {
+    heading: "What this Conditional Access board verifies.",
+    description: "What the Conditional Access Posture Board checks and what its synthetic sample data does not contain."
+  },
+  "/docs": {
+    heading: "Routes, API files and CLI for the Conditional Access board.",
+    description: "Routes, static JSON files and the offline command line analyzer for the Conditional Access Posture Board."
+  },
+  "/404": {
+    heading: "Page not found.",
+    description: "The requested page does not exist on the Conditional Access Posture Board."
+  }
+};
+
 function layout(title: string, active: string, body: string) {
+  const page = pageMeta[active];
   const nav = [
     { href: "/", label: "Overview" },
     { href: "/policy-lane", label: "Policy Lane" },
@@ -25,7 +60,9 @@ function layout(title: string, active: string, body: string) {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${title}</title>
-    <link rel="canonical" href="https://access.kineticgain.com${active === "/" ? "/" : `${active}/`}" />
+    <meta name="description" content="${page.description}" />
+    ${active === "/404" ? '<meta name="robots" content="noindex" />' : `<link rel="canonical" href="https://access.kineticgain.com${active === "/" ? "/" : `${active}/`}" />`}
+    <link rel="icon" href="data:," />
     <style>
       :root{
         --bg:#070a0f; --panel:#0b1220; --panel2:#0a1426;
@@ -189,7 +226,7 @@ function layout(title: string, active: string, body: string) {
             <span class="meta-chip">Microsoft Entra Conditional Access</span>
             <span class="meta-chip">Synthetic policy snapshots + exception exports</span>
           </div>
-          <h1>Conditional Access policy drift, admin exclusions, and device/risk posture that stay operator-readable.</h1>
+          <h1>${page.heading}</h1>
           <p>This control plane turns Conditional Access snapshots into one identity-governance surface: report-only admin policies, exclusion sprawl, device-trust gaps, missing sign-in risk coverage, weak session controls, and the remediation packets needed before audit or incident windows drift.</p>
           <div class="navrow">
             ${nav.map((link) => `<a class="navchip${active === link.href ? " active" : ""}" href="${link.href}">${link.label}</a>`).join("")}
@@ -379,9 +416,20 @@ export function renderDocs() {
         <div class="sh"><h2>Docs</h2><div class="note">routes · cli · api</div></div>
         <div class="stack">
           <div class="src"><div class="src-name">routes</div><div class="src-tit">Public control surface</div><p><code>/</code>, <code>/policy-lane</code>, <code>/control-gaps</code>, <code>/exception-posture</code>, <code>/verification</code>, <code>/docs</code></p></div>
-          <div class="src"><div class="src-name">api</div><div class="src-tit">Structured payloads</div><p><code>/api/dashboard/summary</code>, <code>/api/policy-lane</code>, <code>/api/control-gaps</code>, <code>/api/exception-posture</code>, <code>/api/verification</code>, <code>/api/sample</code></p></div>
-          <div class="src"><div class="src-name">cli</div><div class="src-tit">Offline Conditional Access analysis</div><p><code>npx conditional-access-posture fixtures/conditional-access-clean.json --format summary</code> renders the same posture the dashboard exposes.</p></div>
+          <div class="src"><div class="src-name">api</div><div class="src-tit">Structured payloads</div><p>${["/api/dashboard/summary.json", "/api/policy-lane.json", "/api/control-gaps.json", "/api/exception-posture.json", "/api/verification.json", "/api/sample.json"].map((path) => `<a href="${path}"><code>${path}</code></a>`).join(", ")}</p></div>
+          <div class="src"><div class="src-name">cli</div><div class="src-tit">Offline Conditional Access analysis</div><p>From a clone of the repository, run <code>npm ci</code> and <code>npm run build</code>, then <code>node dist/cli.js fixtures/conditional-access-posture.json --format summary</code> to print the posture the dashboard shows.</p></div>
         </div>
+      </section>`
+  );
+}
+
+export function renderNotFound() {
+  return layout(
+    "Page not found | Conditional Access Posture Board",
+    "/404",
+    `<section class="section">
+        <div class="sh"><h2>That address is not on this site</h2></div>
+        <p><a href="/">Back to the overview</a></p>
       </section>`
   );
 }

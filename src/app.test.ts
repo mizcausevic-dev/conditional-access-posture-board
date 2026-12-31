@@ -23,4 +23,12 @@ describe("app", () => {
     expect(sample.status).toBe(200);
     expect(sample.body.sample.snapshots).toHaveLength(2);
   });
+  test("serves every documented JSON path", async () => {
+    for (const path of ["dashboard/summary", "policy-lane", "control-gaps", "exception-posture", "verification", "sample"]) {
+      const docs = await request(app).get("/docs");
+      expect(docs.text).toContain(`href="/api/${path}.json"`);
+      expect((await request(app).get(`/api/${path}.json`)).status).toBe(200);
+      expect((await request(app).get(`/api/${path}`)).status).toBe(200);
+    }
+  });
 });

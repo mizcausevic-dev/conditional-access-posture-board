@@ -14,6 +14,7 @@ import {
   renderControlGaps,
   renderDocs,
   renderExceptionPosture,
+  renderNotFound,
   renderOverview,
   renderPolicyLane,
   renderVerification
@@ -25,6 +26,7 @@ const site = path.join(root, "site");
 mkdirSync(site, { recursive: true });
 
 const pages: Record<string, string> = {
+  "404.html": renderNotFound(),
   "index.html": renderOverview(),
   [path.join("policy-lane", "index.html")]: renderPolicyLane(),
   [path.join("control-gaps", "index.html")]: renderControlGaps(),

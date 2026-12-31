@@ -34,12 +34,12 @@ This repo demonstrates the identity-governance control-plane primitive for Condi
 
 ## API
 
-- `/api/dashboard/summary`
-- `/api/policy-lane`
-- `/api/control-gaps`
-- `/api/exception-posture`
-- `/api/verification`
-- `/api/sample`
+- `/api/dashboard/summary` (static site: `/api/dashboard/summary.json`)
+- `/api/policy-lane` (static site: `/api/policy-lane.json`)
+- `/api/control-gaps` (static site: `/api/control-gaps.json`)
+- `/api/exception-posture` (static site: `/api/exception-posture.json`)
+- `/api/verification` (static site: `/api/verification.json`)
+- `/api/sample` (static site: `/api/sample.json`)
 
 ## Proof
 
@@ -51,7 +51,9 @@ This repo demonstrates the identity-governance control-plane primitive for Condi
 ## CLI
 
 ```powershell
-npx conditional-access-posture fixtures/conditional-access-posture.json --format summary
+npm ci
+npm run build
+node dist/cli.js fixtures/conditional-access-posture.json --format summary
 ```
 
 ## Local development

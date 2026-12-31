@@ -47,7 +47,7 @@ jobs:
                   loc="https://$DOMAIN/$rel"
                 fi
                 echo "  <url><loc>$loc</loc><lastmod>$TODAY</lastmod></url>"
-              done < <(find site -name '*.html' -print0)
+              done < <(find site -name '*.html' ! -name '404.html' -print0)
               echo '</urlset>'
             } > site/sitemap.xml
             echo "wrote site/robots.txt + site/sitemap.xml for $DOMAIN"

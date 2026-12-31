@@ -6,6 +6,7 @@ import {
   renderControlGaps,
   renderDocs,
   renderExceptionPosture,
+  renderNotFound,
   renderOverview,
   renderPolicyLane,
   renderVerification
@@ -22,5 +23,9 @@ describe("render", () => {
     expect(renderExceptionPosture()).toContain("Exception Posture");
     expect(renderVerification()).toContain("Verification");
     expect(renderDocs()).toContain("Offline Conditional Access analysis");
+  });
+  test("404 page is noindex and links home", () => {
+    expect(renderNotFound()).toContain('content="noindex"');
+    expect(renderNotFound()).toContain('href="/">Back to the overview');
   });
 });
