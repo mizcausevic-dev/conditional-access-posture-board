@@ -31,12 +31,12 @@ app.get("/exception-posture", (_req, res) => res.type("html").send(renderExcepti
 app.get("/verification", (_req, res) => res.type("html").send(renderVerification()));
 app.get("/docs", (_req, res) => res.type("html").send(renderDocs()));
 
-app.get("/api/dashboard/summary", (_req, res) => res.json(summary()));
-app.get("/api/policy-lane", (_req, res) => res.json(policyLane()));
-app.get("/api/control-gaps", (_req, res) => res.json(controlGaps()));
-app.get("/api/exception-posture", (_req, res) => res.json(exceptionPosture()));
-app.get("/api/verification", (_req, res) => res.json(verification()));
-app.get("/api/sample", (_req, res) => res.json(payload()));
+app.get(["/api/dashboard/summary", "/api/dashboard/summary.json"], (_req, res) => res.json(summary()));
+app.get(["/api/policy-lane", "/api/policy-lane.json"], (_req, res) => res.json(policyLane()));
+app.get(["/api/control-gaps", "/api/control-gaps.json"], (_req, res) => res.json(controlGaps()));
+app.get(["/api/exception-posture", "/api/exception-posture.json"], (_req, res) => res.json(exceptionPosture()));
+app.get(["/api/verification", "/api/verification.json"], (_req, res) => res.json(verification()));
+app.get(["/api/sample", "/api/sample.json"], (_req, res) => res.json(payload()));
 
 const currentFile = fileURLToPath(import.meta.url);
 const invokedDirectly = process.argv[1] !== undefined && currentFile === process.argv[1];

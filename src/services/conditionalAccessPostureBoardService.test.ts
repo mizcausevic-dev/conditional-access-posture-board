@@ -34,6 +34,6 @@ describe("conditionalAccessPostureBoardService", () => {
 
   test("exception posture and verification stay populated", () => {
     expect(exceptionPosture()).toHaveLength(4);
-    expect(verification().length).toBeGreaterThan(3);
+    expect(verification()).toHaveLength(3);
   });
 });

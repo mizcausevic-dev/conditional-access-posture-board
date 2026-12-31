@@ -81,9 +81,7 @@ export function verification() {
   return [
     "The dashboard is backed by a real offline posture analyzer and CLI, not static copy alone.",
     "Policy snapshots and gap packets are synthetic sample data only; no live tenant credentials, secrets, or production exports are published.",
-    "The control plane keeps admin enforcement, exclusions, device trust, sign-in risk, session control, and app targeting visible for identity stakeholders.",
-    "This surface demonstrates Conditional Access operator work, not a generic Microsoft keyword page.",
-    "It complements Entra, Intune, Defender, AWS, and GCP proof with a concrete identity-policy governance lane."
+    "The control plane keeps admin enforcement, exclusions, device trust, sign-in risk, session control, and app targeting visible for identity stakeholders."
   ];
 }
 

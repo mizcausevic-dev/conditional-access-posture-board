@@ -60,16 +60,17 @@ for (const file of htmlFiles("site")) {
         ? `https://${domain}/${relative.replace(/index\.html$/, "")}`
         : `https://${domain}/${relative}`;
 
+  const pageDescription = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
   const tags = [
-    `<meta name="description" content="${escapeHtml(description)}">`,
+    ...(pageDescription ? [] : [`<meta name="description" content="${escapeHtml(description)}">`]),
     `<meta property="og:type" content="website">`,
     `<meta property="og:title" content="${escapeHtml(title)}">`,
-    `<meta property="og:description" content="${escapeHtml(description)}">`,
+    `<meta property="og:description" content="${pageDescription ?? escapeHtml(description)}">`,
     `<meta property="og:url" content="${url}">`,
     `<meta property="og:site_name" content="Kinetic Gain">`,
     `<meta name="twitter:card" content="summary">`,
     `<meta name="twitter:title" content="${escapeHtml(title)}">`,
-    `<meta name="twitter:description" content="${escapeHtml(description)}">`
+    `<meta name="twitter:description" content="${pageDescription ?? escapeHtml(description)}">`
   ].join("\n  ");
 
   html = html.replace("</head>", `  ${tags}\n</head>`);
